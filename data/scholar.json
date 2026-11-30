@@ -3,25 +3,34 @@
   "profile_name": "Ben Wooding",
   "affiliation": "Postdoc @ Vanderbilt University",
   "profile_url": "https://scholar.google.com/citations?user=YhOmz1kAAAAJ&hl=en",
-  "fetched_at": "2026-11-24T21:14:24Z",
+  "fetched_at": "2026-11-30T16:56:23Z",
   "stats": {
-    "citations_all": 289,
-    "citations_recent": 279,
+    "citations_all": 292,
+    "citations_recent": 282,
     "h_index_all": 10,
     "h_index_recent": 10,
     "i10_index_all": 11,
     "i10_index_recent": 11
   },
-  "publication_count": 38,
+  "publication_count": 40,
   "publications": [
+    {
+      "title": "Roger? Probabilistic Certificates for Safety-Critical ATC Speech Recognition",
+      "authors": "B Wooding, TT Johnson",
+      "venue": "Transactions on Machine Learning Research, 2026",
+      "year": 2026,
+      "citations": 0,
+      "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:M3NEmzRMIkIC",
+      "cluster_link": null
+    },
     {
       "title": "Robust Simulation Functions for Interconnected Systems under Large Disturbances",
       "authors": "B Wooding, S Soudjani",
       "venue": "IEEE Access, 2026",
       "year": 2026,
-      "citations": 10,
-      "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:_Qo2XoVZTnwC",
-      "cluster_link": null
+      "citations": 11,
+      "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:RHpTSmoSYBkC",
+      "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=12160463577391596340,1739622716897581352"
     },
     {
       "title": "Scen-Opt: A Scenario Optimization Toolbox for Data-Driven Convex Programming",
@@ -96,29 +105,40 @@
       "cluster_link": null
     },
     {
+      "title": "Verifying Skin-Tone Fairness of Dermoscopy Classifier: A Case Study",
+      "authors": "J Fong, J Hsu, C Ching, AM Tumlin, B Wooding, TT Johnson",
+      "venue": "",
+      "year": 2026,
+      "citations": 0,
+      "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:JV2RwH3_ST0C",
+      "cluster_link": null
+    },
+    {
       "title": "Learning Reach-Set Geometry for Tighter Probabilistic Neural Network Verification",
       "authors": "S Sasaki, B Wooding, TT Johnson",
       "venue": "The Fortieth Annual Conference on Neural Information Processing Systems, 2026",
       "year": 2026,
       "citations": 2,
       "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:k_IJM867U9cC",
-      "cluster_link": null
+      "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=11487820977368107402"
     },
     {
       "title": "The 7th International Verification of Neural Networks Competition (VNN-COMP 2026): Summary and Results",
       "authors": "T Ladner, K Kaulen, S Bak, J Girard-Satabin, TT Johnson, E Manino, ...",
       "venue": "arXiv preprint arXiv:2611.24114, 2026",
       "year": 2026,
-      "citations": 0
+      "citations": 0,
+      "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:r0BpntZqJG4C",
+      "cluster_link": null
     },
     {
       "title": "BehaVerify: A Formal Verification Tool for Behavior Trees",
       "authors": "SS Serbinowska, B Wooding, DM Lopez, L Nam, AM Tumlin, NK Potteiger, ...",
       "venue": "Proceedings Eighth International Workshop on Formal Methods for Autonomous …, 2026",
       "year": 2026,
-      "citations": 0,
+      "citations": 2,
       "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:e5wmG9Sq2KIC",
-      "cluster_link": null
+      "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=15049084426325762766,5519205136485103047,1186383804238048187"
     },
     {
       "title": "Benchmark: Formal Verification for Surgical Robots",
@@ -202,12 +222,12 @@
       "cluster_link": null
     },
     {
-      "title": "PRoTECT: Parallel construction of barrier certificates for safety verification of polynomial systems",
+      "title": "PRoTECT: Parallel Construction of Barrier Certificates for Safety Verification of Polynomial Systems.",
       "authors": "B Wooding, V Horbanov, A Lavaei",
       "venue": "Proceedings of the ACM/IEEE 16th International Conference on Cyber-Physical …, 2025",
       "year": 2025,
       "citations": 6,
-      "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:KlAtU1dfN6UC",
+      "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:j3f4tGmQtD8C",
       "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=11760034381442051372"
     },
     {
