@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monthly Google Scholar scraper for woodingben.com (static site).
+"""Weekly Google Scholar scraper for woodingben.com (static site).
 
 Fetches Ben Wooding's full publication list from his Google Scholar profile
 (user=YhOmz1kAAAAJ -- verified: "Ben Wooding, Postdoc @ Vanderbilt University";
@@ -441,7 +441,7 @@ def build_list_section(data):
     lines.append("          </tbody>")
     lines.append("        </table>")
     lines.append("      </div>")
-    lines.append(f'      <p class="muted center">Citations updated monthly '
+    lines.append(f'      <p class="muted center">Citations updated weekly '
                  f'from <a href="{profile_url}">Google Scholar</a>; papers '
                  f"Scholar has not indexed yet are added from my CV. "
                  f'See <a href="/publications/">Publications</a> for the '

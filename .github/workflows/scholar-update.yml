@@ -2,12 +2,16 @@ name: Update Google Scholar data
 
 on:
   schedule:
-    # Once a month, on the 1st at 04:37 UTC (odd minute to avoid the
-    # top-of-hour crowd). Was weekly until Nov 2026, but Scholar blocked
-    # GitHub's IP ranges on most runs, so weekly runs mostly just retried
-    # into a block. Use "Run workflow", the local refresh in automation/,
-    # or a hand edit of data/scholar.json to update sooner.
-    - cron: "37 4 1 * *"
+    # Weekly, Mondays at 04:37 UTC (odd minute to avoid the top-of-hour
+    # crowd), a few hours before the Monday citation-alert run, which
+    # restarts its count from any successful scrape. Back to weekly at the
+    # owner's request on 30 Nov 2026 after a month on monthly. Scholar
+    # blocks GitHub's IP ranges on many runs whatever the interval (a run
+    # on 30 Nov after a week with no requests got 403 four times), so
+    # between successful scrapes the figures come from the alert emails.
+    # Use "Run workflow", the local refresh in automation/, or a hand edit
+    # of data/scholar.json to update sooner.
+    - cron: "37 4 * * 1"
   workflow_dispatch: {}
 
 permissions:
@@ -62,13 +66,13 @@ jobs:
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "chore: monthly refresh (Scholar data; pending-DOI activation when registered)"
+            git commit -m "chore: weekly refresh (Scholar data; pending-DOI activation when registered)"
             git push
           fi
 
       - name: Check data freshness
         # The scrape step stays green when Scholar blocks us. Once the data
-        # is more than 45 days old (a monthly run missed) this raises a
+        # is more than 45 days old (weeks of blocked runs) this raises a
         # warning annotation and a job-summary note, so the stale figure can
         # be fixed by hand or by the local refresh in automation/.
         # It used to exit 1, but Scholar blocks GitHub runners most weeks, so
