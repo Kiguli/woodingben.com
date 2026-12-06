@@ -3,10 +3,10 @@
   "profile_name": "Ben Wooding",
   "affiliation": "Postdoc @ Vanderbilt University",
   "profile_url": "https://scholar.google.com/citations?user=YhOmz1kAAAAJ&hl=en",
-  "fetched_at": "2026-11-30T16:56:23Z",
+  "fetched_at": "2026-12-06T04:43:04Z",
   "stats": {
-    "citations_all": 292,
-    "citations_recent": 282,
+    "citations_all": 297,
+    "citations_recent": 287,
     "h_index_all": 10,
     "h_index_recent": 10,
     "i10_index_all": 11,
@@ -46,7 +46,7 @@
       "authors": "AM Tumlin*, S Sasaki*, B Wooding, DM Lopez, MU Zubair, N Hashemi, ...",
       "venue": "24th International Symposium on Automated Technology for Verification and …, 2026",
       "year": 2026,
-      "citations": 2,
+      "citations": 3,
       "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:hC7cP41nSMkC",
       "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17583973038430151841"
     },
@@ -55,7 +55,7 @@
       "authors": "AM Tumlin, B Wooding, Z Shao, DM Lopez, T Derr, TT Johnson",
       "venue": "International Symposium on AI Verification, 271-298, 2026",
       "year": 2026,
-      "citations": 2,
+      "citations": 3,
       "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:QIV2ME_5wuYC",
       "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=2039509861699717139,632856019504143076"
     },
@@ -64,7 +64,7 @@
       "authors": "S Sasaki, B Wooding, HD Wang, AM Tumlin, M Ma, TT Johnson",
       "venue": "International Symposium on AI Verification, 394-400, 2026",
       "year": 2026,
-      "citations": 3,
+      "citations": 5,
       "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:4DMP91E08xMC",
       "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=9865162507003165537,15047897776223211507,10389833611846899187"
     },
@@ -361,7 +361,7 @@
       "authors": "A Alessandro, B Henk, C Nathalie, D Joanna, H Arnd, K Mahmoud, ...",
       "venue": "ARCH-COMP20 Category Report: Stochastic Models 74, 1-30, 2020",
       "year": 2020,
-      "citations": 40,
+      "citations": 41,
       "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:qUcmZB5y_30C",
       "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=5674111378034800100,9922909919191349908,16531179409276836483"
     },
