@@ -261,13 +261,10 @@ def build_stats_section(data):
 
 
 def most_recent(pubs, count=LIST_COUNT):
-    """The `count` most recent publications by year (desc), then by the
-    CV's chronological order (cv_rank, set by merge_with_cv from
-    data/publications.json "chronological_order": conference dates for
-    the 2026 conferences, otherwise Scholar's by-year order). Rows without
-    a rank keep their input order (sorted() is stable) after ranked ones."""
-    ranked = sorted(pubs, key=lambda p: (-(p["year"] or 0),
-                                         p.get("cv_rank", 10**6)))
+    """The `count` most recent publications by year (desc). Within a year
+    the input order is kept (sorted() is stable), which is Google Scholar's
+    own "sort by year" order (the scrape uses sortby=pubdate)."""
+    ranked = sorted(pubs, key=lambda p: -(p["year"] or 0))
     return ranked[:count]
 
 
@@ -275,22 +272,10 @@ def _norm_title(title):
     return re.sub(r"[^a-z0-9]", "", (title or "").lower())
 
 
-def _scholar_style_authors(authors):
-    """'Taylor T. Johnson' -> 'TT Johnson', matching Scholar's author line."""
-    out = []
-    for name in authors:
-        parts = name.replace(".", " ").split()
-        if not parts:
-            continue
-        initials = "".join(w[0].upper() for w in parts[:-1])
-        out.append(f"{initials} {parts[-1]}".strip())
-    return ", ".join(out)
-
-
 def load_cv_publications():
-    """Entries from data/publications.json (the CV) that belong on the
-    homepage list: everything published, plus preprints that are under
-    submission (work 'in preparation' is left out, as on /publications/)."""
+    """Entries from data/publications.json (the CV) used to relabel Scholar
+    rows: everything published, plus preprints that are under submission
+    (work 'in preparation' is left out, as on /publications/)."""
     if not CV_PUBS_PATH.exists():
         return []
     try:
@@ -308,26 +293,15 @@ def load_cv_publications():
     return entries
 
 
-def load_cv_order():
-    """bibkey -> position in data/publications.json "chronological_order"."""
-    try:
-        data = json.loads(CV_PUBS_PATH.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-    return {k: i for i, k in enumerate(data.get("chronological_order", []))}
-
-
 def merge_with_cv(scholar_pubs, cv_entries):
-    """Scholar lags behind the CV: accepted papers appear weeks after
-    acceptance and preprints that are not on arXiv never appear. Merge the CV
-    in so the homepage list is complete:
+    """The homepage list is exactly the papers on the Google Scholar profile,
+    in Scholar's order. Papers that are only in the CV (preprints Scholar has
+    not indexed) are left out here; they are listed on /publications/ under
+    "Preprints (under review)".
 
-    * a Scholar row that matches a CV preprint is relabelled
-      "Under submission, <year>" (Scholar still says "arXiv preprint" or has
-      no venue at all), and gets the CV year if Scholar has none;
-    * a CV entry Scholar does not list yet is added, with Scholar-style
-      author initials and an empty "Cited by" cell;
-    * an arXiv-only Scholar row that the CV no longer lists is dropped.
+    The CV is used only to relabel: a Scholar row that matches a CV preprint
+    becomes "Under submission, <year>" (Scholar still says "arXiv preprint"
+    or has no venue at all), and gets the CV year if Scholar has none.
 
     Titles are matched after stripping case and punctuation, allowing one to
     contain the other (Scholar drops prefixes such as "Poster Abstract:").
@@ -342,53 +316,18 @@ def merge_with_cv(scholar_pubs, cv_entries):
                 return e
         return None
 
-    rank = load_cv_order()
-    merged, matched = [], set()
+    merged = []
     for p in scholar_pubs:
         p = dict(p)
         e = find(p.get("title"))
-        if e is None and (p.get("venue") or "").lower().startswith("arxiv"):
-            # An arXiv-only row the CV no longer lists (e.g. superseded by
-            # the published version under another title): leave it out.
-            continue
         if e is not None:
-            matched.add(e["bibkey"])
-            if e["bibkey"] in rank:
-                p["cv_rank"] = rank[e["bibkey"]]
             if not p.get("year") and e.get("year"):
                 p["year"] = e["year"]
             if e.get("status") == "preprint":
                 p["under_submission"] = True
                 p["venue"] = f"Under submission, {p['year'] or e.get('year')}"
         merged.append(p)
-
-    # Published CV entries Scholar has not indexed yet are the newest work,
-    # so they go first; most_recent()'s stable year sort then puts them at
-    # the top of their year, matching the CV numbering. Preprints Scholar
-    # does not list go last in their year, below Scholar's own rows.
-    cv_only, cv_preprints = [], []
-    for e in cv_entries:
-        if e["bibkey"] in matched:
-            continue
-        preprint = e.get("status") == "preprint"
-        if preprint:
-            venue = f"Under submission, {e.get('year')}"
-        else:
-            venue = f"{e.get('venue')}, {e.get('year')}"
-            if "to appear" in (e.get("addendum_html") or ""):
-                venue += " (to appear)"
-        row = {
-            "title": e.get("title", ""),
-            "authors": _scholar_style_authors(e.get("authors", [])),
-            "venue": venue,
-            "year": e.get("year"),
-            "citations": 0,
-            "under_submission": preprint,
-        }
-        if e["bibkey"] in rank:
-            row["cv_rank"] = rank[e["bibkey"]]
-        (cv_preprints if preprint else cv_only).append(row)
-    return cv_only + merged + cv_preprints
+    return merged
 
 
 def build_list_section(data):
@@ -441,11 +380,10 @@ def build_list_section(data):
     lines.append("          </tbody>")
     lines.append("        </table>")
     lines.append("      </div>")
-    lines.append(f'      <p class="muted center">Citations updated weekly '
-                 f'from <a href="{profile_url}">Google Scholar</a>; papers '
-                 f"Scholar has not indexed yet are added from my CV. "
+    lines.append(f'      <p class="muted center">Papers and citations updated '
+                 f'weekly from <a href="{profile_url}">Google Scholar</a>. '
                  f'See <a href="/publications/">Publications</a> for the '
-                 f"full list.</p>")
+                 f"full list, including preprints under review.</p>")
     lines.append("    </section>")
     return "\n".join(lines)
 
