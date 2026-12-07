@@ -556,9 +556,18 @@
             <p>Formal controller synthesis gives guarantees, but its cost grows quickly with the number of states. One way round this is to design the controller on a smaller model and then prove how far the large system can drift from it. A <em>simulation function</em> is a Lyapunov-like function over both systems that bounds the distance between their outputs, so a guarantee on the small model carries over to the large one with a known error.</p>
           <h3>Robust simulation functions</h3>
           <p>Real systems face large disturbances, and these usually make the error bound too loose to be useful. Robust simulation functions with disturbance refinement pass part of the disturbance to the reduced-order model through an interface function, which keeps the error small. With this, a controller for a 9-state area of the New England 39-bus power system was designed from a 3-state model [<a href="#model-reduction-ref-1">1</a>]. The journal version makes the method compositional: assume-guarantee contracts give each subsystem its own controller, and the local guarantees combine into a safety guarantee for the whole network. It also covers nonlinear terms such as the sine functions in power-system models [<a href="#model-reduction-ref-2">2</a>].</p>
+          <figure class="research-figure">
+            <img src="/assets/img/research/rsf-architecture.png" alt="Block diagram of the control architecture. An input u2 drives the abstract system Sigma 2. The interface function u_V takes u2 and the states x1 and x2 and produces the input u1 for the concrete system Sigma 1. The measured disturbance d1 acts on Sigma 1 and also enters a second interface function d_V, which uses x1 and x2 and passes a disturbance d2 to Sigma 2. The outputs are y1 and y2." width="1200" height="1033" loading="lazy">
+            <figcaption>The control architecture [<a href="#model-reduction-ref-2">2</a>]. The controller is designed for the small abstract system &Sigma;<sub>2</sub>. The interface function <em>u</em><sub>&#x1D4B1;</sub> turns its input into an input for the large concrete system &Sigma;<sub>1</sub>, and the interface function <em>d</em><sub>&#x1D4B1;</sub> passes the measured disturbance <strong>d</strong><sub>1</sub> to &Sigma;<sub>2</sub>. This second interface is the disturbance refinement.</figcaption>
+          </figure>
           <h3>Projected systems with algebraic constraints</h3>
           <p>Many physical systems are written as differential-algebraic equations, where algebraic constraints keep the state on a lower-dimensional manifold. Power networks and robot arms with linked joints are two examples. Standard control barrier functions ignore these constraints and can produce safety filters that are impossible to apply. We project the dynamics onto the constraint manifold and build barrier functions that respect it, checked by sum-of-squares verification [<a href="#model-reduction-ref-3">3</a>]. A companion paper turns the problem into barrier synthesis for an ordinary differential equation with extra compatibility constraints, then lifts the result back to the full state space [<a href="#model-reduction-ref-4">4</a>].</p>
-          <p>My PhD thesis brings the simulation-function work together with its power-system case studies [<a href="#model-reduction-ref-5">5</a>].</p>
+          <p>The same projection helps when the model is unknown. Every data point of a system with algebraic constraints lies on the constraint manifold, so raw data are never rich enough to identify the full model. Projected onto the manifold, the dynamics form a smaller system that is exact there, and data from the manifold can stand in for it. A safety certificate is then built online from the data, and control is handed over from a person or a legacy controller once the certificate exists [<a href="#model-reduction-ref-5">5</a>].</p>
+          <figure class="research-figure">
+            <img src="/assets/img/research/projected-system-manifold.png" alt="Diagram in three dimensions, with the dynamic states on the floor and the algebraic state as the vertical axis. A person or a legacy controller supplies safe inputs, and the resulting data trajectory, in orange, runs along a curved blue surface labelled constraint manifold. Dotted lines drop from the data to the floor, where the same trajectory appears in dark blue as the projected system, labelled exact." width="1600" height="858" loading="lazy">
+            <figcaption>Projection onto the constraint manifold [<a href="#model-reduction-ref-5">5</a>]. A person or a legacy controller supplies safe inputs, and every data point lies on the constraint manifold. Projecting the dynamics onto the manifold gives a smaller system that is exact there, so the data can replace the model.</figcaption>
+          </figure>
+          <p>My PhD thesis brings the simulation-function work together with its power-system case studies [<a href="#model-reduction-ref-6">6</a>].</p>
           </div>
           <h3 class="research-refs-title">Papers</h3>
           <ol class="research-refs">
@@ -587,6 +596,12 @@
               <span class="research-ref-links"><a href="/papers/daecbf2026.pdf">PDF</a> &middot; <a href="https://doi.org/10.48550/arXiv.2611.41885">DOI</a> &middot; <a href="https://arxiv.org/abs/2611.41885">arXiv:2611.41885</a></span>
             </li>
             <li id="model-reduction-ref-5">
+              <a class="research-ref-title" href="/publications/#safetakeover2026">Safe Autonomous Takeover for Unknown Descriptor Systems</a>
+              <span class="research-ref-authors"><strong>Ben Wooding</strong>, Mohamad H. Kazma, Hongchao Zhang, Ahmad F. Taha, Meiyi Ma, Taylor T. Johnson</span>
+              <span class="research-ref-venue">IEEE Conference on Decision and Control (CDC), 2026 <strong><em>(to appear)</em></strong></span>
+              <span class="research-ref-links"><a href="/papers/safetakeover2026.pdf">PDF</a> &middot; <a href="https://doi.org/10.48550/arXiv.2611.41811">DOI</a> &middot; <a href="https://arxiv.org/abs/2611.41811">arXiv:2611.41811</a></span>
+            </li>
+            <li id="model-reduction-ref-6">
               <a class="research-ref-title" href="/publications/#phdthesis2023">Model-Based and Data-Driven Formal Synthesis of Power Systems</a>
               <span class="research-ref-authors"><strong>Ben Wooding</strong></span>
               <span class="research-ref-venue">PhD thesis, School of Computing, Newcastle University, 2023</span>
