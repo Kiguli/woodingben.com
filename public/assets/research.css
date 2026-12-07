@@ -160,3 +160,8 @@
 .rfig-bt-ctrl + .rfig-label { fill: var(--on-accent); font-size: 20px; }
 .rfig-bt-act { fill: var(--accent-tint); stroke: var(--accent); stroke-width: 2; }
 .rfig-bt-cond { fill: var(--warn-tint); stroke: var(--warn); stroke-width: 2; }
+
+/* Applications tab: figures taken from the papers, each credited in its caption. */
+.research-figure-credit { display: block; margin-top: var(--s-1); font-size: 0.85rem; font-style: italic; }
+.research-figure-stack img + img { margin-top: var(--s-3); }
+.research-figure-stack img.research-figure-plot { max-width: 28rem; }
