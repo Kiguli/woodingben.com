@@ -1,5 +1,5 @@
 {
-  "_chronological_order_note": "Newest first, from the CV's biblatex sort (year, then userc: conference/publication dates for 2026, else Google Scholar's by-year order). Drives the homepage list order within a year.",
+  "_chronological_order_note": "Newest first, from the CV's biblatex sort (year, then userc: conference/publication dates for 2026, else Google Scholar's by-year order). Kept as a record of the CV order; the homepage list follows Google Scholar's own by-year order instead.",
   "chronological_order": [
     "safetakeover2026",
     "semiexplicitdae2026",
