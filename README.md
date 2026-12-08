@@ -15,3 +15,10 @@ Preprints Scholar has not indexed appear on `/publications/` under
 "Preprints (under review)", not on the homepage. After editing
 `data/publications.json` or `data/scholar.json`, run
 `python scripts/scholar_scrape.py --from-json` to re-render the homepage list.
+
+Scholar blocks GitHub's runners on most runs, so a daily scheduled Claude task
+also checks the profile from Ben's own Chrome (one page load a day, via the
+Claude in Chrome extension) and applies it with `scripts/scholar_snapshot.py`,
+which reports which papers gained citations. When Chrome is not reachable the
+task falls back to the Scholar citation-alert emails
+(`scripts/apply_citation_alerts.py`).
