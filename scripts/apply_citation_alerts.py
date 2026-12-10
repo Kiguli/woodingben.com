@@ -24,6 +24,14 @@ Bookkeeping lives in data/citation-alerts.json:
 A successful scrape counts everything up to its fetched_at, so when
 scholar.json's fetched_at is newer than applied_after the state resets to it.
 
+The profile is the source of truth. Scholar sends an alert about a day AFTER
+the citation shows up on the profile, so an email dated within PROFILE_LAG
+(48 hours) after the last profile reading (scholar.json's fetched_at) is
+almost always a citation that reading already counted. Those emails are
+skipped and never added on top of it. Anything this script adds is
+provisional: the next profile reading (scholar_snapshot.py or the scrape)
+replaces it.
+
 Per-paper counts and the "all" citation total go up by one per citation;
 "since 2021" goes up too, since every new citation is recent. h-index and
 i10-index ("all") are recomputed from the per-paper counts. The "since 2021"
@@ -35,13 +43,15 @@ import json
 import re
 import subprocess
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHOLAR = ROOT / "data" / "scholar.json"
 STATE = ROOT / "data" / "citation-alerts.json"
 ID_RE = re.compile(r"citation_for_view=[^:&]+:([\w-]+)")
+# Alerts trail the profile by about a day; see the docstring.
+PROFILE_LAG = timedelta(hours=48)
 
 
 def ts(s):
@@ -73,11 +83,16 @@ def main():
         if m:
             by_id[m.group(1)] = p
 
-    added, unknown, skipped = 0, [], 0
+    lag_cutoff = ts(data["fetched_at"]) + PROFILE_LAG
+    added, unknown, skipped, lagged = 0, [], 0, []
     for a in sorted(alerts, key=lambda a: a["date"]):
         if (ts(a["date"]) <= ts(state["applied_after"])
                 or a["message_id"] in state["applied_message_ids"]):
             skipped += 1
+            continue
+        if ts(a["date"]) < lag_cutoff:
+            # Already on the profile when it was read; never re-add it.
+            lagged.append(a)
             continue
         for cid in a["cites"]:
             p = by_id.get(cid)
@@ -97,6 +112,13 @@ def main():
     s["i10_index_all"] = max(s["i10_index_all"], sum(c >= 10 for c in counts))
 
     print(f"applied {added} citations; skipped {skipped} emails already counted")
+    for a in lagged:
+        print(f"skipped email {a['message_id']} ({a['date']}, "
+              f"{len(a['cites'])} citation(s)): within "
+              f"{PROFILE_LAG.total_seconds() / 3600:.0f}h of the profile "
+              f"reading at {data['fetched_at']}, so already counted there")
+    if added:
+        print("these figures are provisional until the next profile reading")
     for mid, cid in unknown:
         print(f"WARNING: email {mid} cites unknown article id {cid} "
               f"(a paper not yet in scholar.json); not counted")
