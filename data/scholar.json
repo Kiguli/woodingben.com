@@ -3,10 +3,10 @@
   "profile_name": "Ben Wooding",
   "affiliation": "Postdoc @ Vanderbilt University",
   "profile_url": "https://scholar.google.com/citations?user=YhOmz1kAAAAJ&hl=en",
-  "fetched_at": "2026-12-07T00:24:41Z",
+  "fetched_at": "2026-12-10T20:25:26Z",
   "stats": {
-    "citations_all": 300,
-    "citations_recent": 290,
+    "citations_all": 299,
+    "citations_recent": 289,
     "h_index_all": 10,
     "h_index_recent": 10,
     "i10_index_all": 11,
@@ -17,10 +17,10 @@
     {
       "title": "Roger? Probabilistic Certificates for Safety-Critical ATC Speech Recognition",
       "authors": "B Wooding, TT Johnson",
-      "venue": "Transactions on Machine Learning Research, 2026",
+      "venue": "Transactions on Machine Learning Research (TMLR), 2026",
       "year": 2026,
       "citations": 0,
-      "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:M3NEmzRMIkIC",
+      "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:YFjsv_pBGBYC",
       "cluster_link": null
     },
     {
@@ -28,7 +28,7 @@
       "authors": "B Wooding, S Soudjani",
       "venue": "IEEE Access, 2026",
       "year": 2026,
-      "citations": 13,
+      "citations": 12,
       "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:RHpTSmoSYBkC",
       "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=12160463577391596340,1739622716897581352"
     },
