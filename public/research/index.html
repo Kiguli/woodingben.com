@@ -271,7 +271,7 @@
           <ul>
             <li><strong>Robustness:</strong> every perturbed version of an image receives the same label.</li>
             <li><strong>Safety of a control loop:</strong> a neural network controller, run together with the system it controls, never drives the system out of its safe region. The output set of one step becomes the input set of the next [<a href="#neural-network-verification-ref-3">3</a>].</li>
-            <li><strong>New architectures:</strong> the same questions for graph neural networks [<a href="#neural-network-verification-ref-4">4</a>] and mixture-of-experts models [<a href="#neural-network-verification-ref-5">5</a>].</li>
+            <li><strong>New architectures:</strong> the same questions for graph neural networks [<a href="#neural-network-verification-ref-4">4</a>] and mixture-of-experts models [<a href="#neural-network-verification-ref-5">5</a>], and Kolmogorov&ndash;Arnold networks, whose learnable activation functions sit on the edges rather than the nodes [<a href="#neural-network-verification-ref-11">11</a>].</li>
           </ul>
           <p>For very large models, or inputs such as video and 3D scans, even over-approximation can be too slow. <strong>Probabilistic verification</strong> then gives a guarantee that holds with a chosen high probability, computed from samples of the network&rsquo;s behaviour; learning the shape of the reachable set makes these guarantees much tighter [<a href="#neural-network-verification-ref-6">6</a>, <a href="#neural-network-verification-ref-1">1</a>]. The same guarantees carry across vision, speech and depth models [<a href="#neural-network-verification-ref-9">9</a>], including speech recognition for air traffic control, where a misheard instruction is safety-critical [<a href="#neural-network-verification-ref-10">10</a>]. The same idea of checking a model&rsquo;s output against a formal description also lets us catch and correct mistakes in the reasoning of AI systems [<a href="#neural-network-verification-ref-7">7</a>].</p>
           </div>
@@ -336,6 +336,11 @@
               <span class="research-ref-authors"><strong>Ben Wooding</strong>, Taylor T. Johnson</span>
               <span class="research-ref-venue">Transactions on Machine Learning Research (TMLR), 2026</span>
               <span class="research-ref-links"><a href="/papers/roger2026.pdf">PDF</a></span>
+            </li>
+            <li id="neural-network-verification-ref-11">
+              <a class="research-ref-title" href="/publications/#kanverif2026">Formal Verification of Kolmogorov-Arnold Networks</a>
+              <span class="research-ref-authors"><strong>Ben Wooding</strong>, Taylor T. Johnson</span>
+              <span class="research-ref-venue">International Conference on Learning Representations (ICLR), 2027 <strong><em>(to appear)</em></strong></span>
             </li>
           </ol>
         </section>

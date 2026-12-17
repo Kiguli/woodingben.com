@@ -1,6 +1,8 @@
 {
   "_chronological_order_note": "Newest first, from the CV's biblatex sort (year, then userc: conference/publication dates for 2026, else Google Scholar's by-year order). Kept as a record of the CV order; the homepage list follows Google Scholar's own by-year order instead.",
   "chronological_order": [
+    "kanverif2026",
+    "insertordivert2026",
     "safetakeover2026",
     "semiexplicitdae2026",
     "daecbf2026",
@@ -21,8 +23,6 @@
     "intervalbt2026",
     "safeflight2026",
     "certifiedshift2026",
-    "insertordivert2026",
-    "kanverif2026",
     "errorlocalization2026",
     "daecbcunknown2026",
     "changedetection2026",
@@ -57,6 +57,44 @@
       "heading": "Conference",
       "prefix": "C",
       "entries": [
+        {
+          "bibkey": "kanverif2026",
+          "number": 20,
+          "title": "Formal Verification of Kolmogorov-Arnold Networks",
+          "authors": [
+            "Ben Wooding",
+            "Taylor T. Johnson"
+          ],
+          "venue": "International Conference on Learning Representations (ICLR)",
+          "year": 2027,
+          "doi": null,
+          "url": null,
+          "arxiv": null,
+          "status": "published",
+          "mentee_coauthored": false,
+          "addendum_html": "<strong><em>(to appear)</em></strong>",
+          "equal_contrib": []
+        },
+        {
+          "bibkey": "insertordivert2026",
+          "number": 19,
+          "title": "Insert or Divert: A Trigger-free Removability Criterion for LLM Backdoors",
+          "authors": [
+            "Thuy Dung Nguyen",
+            "Ben Wooding",
+            "Taylor T. Johnson",
+            "Kevin Leach"
+          ],
+          "venue": "International Conference on Learning Representations (ICLR)",
+          "year": 2027,
+          "doi": null,
+          "url": null,
+          "arxiv": null,
+          "status": "published",
+          "mentee_coauthored": false,
+          "addendum_html": "<strong><em>(to appear)</em></strong>",
+          "equal_contrib": []
+        },
         {
           "bibkey": "safetakeover2026",
           "number": 18,
@@ -870,7 +908,7 @@
       "entries": [
         {
           "bibkey": "inputagnostic2026",
-          "number": 13,
+          "number": 11,
           "title": "Input-Agnostic Probabilistic Neural Network Verification for Vision, Speech and Depth",
           "authors": [
             "Ben Wooding",
@@ -891,7 +929,7 @@
         },
         {
           "bibkey": "intervalbt2026",
-          "number": 12,
+          "number": 10,
           "title": "Interval Behavior Trees",
           "authors": [
             "Ben Wooding",
@@ -909,7 +947,7 @@
         },
         {
           "bibkey": "safeflight2026",
-          "number": 11,
+          "number": 9,
           "title": "Safe Flight in Cluttered Indoor Environments: A Verified Union of Neural Control Barrier Functions",
           "authors": [
             "Ben Wooding",
@@ -928,7 +966,7 @@
         },
         {
           "bibkey": "certifiedshift2026",
-          "number": 10,
+          "number": 8,
           "title": "Does Certified Robustness Generalize? A Neural Network Verification Study of Distribution Shift",
           "authors": [
             "Thuy Dung Nguyen",
@@ -937,44 +975,6 @@
             "Ben Wooding",
             "Kevin Leach",
             "Daniel Neider",
-            "Taylor T. Johnson"
-          ],
-          "venue": "under submission",
-          "year": 2026,
-          "doi": null,
-          "url": null,
-          "arxiv": null,
-          "status": "preprint",
-          "mentee_coauthored": false,
-          "addendum_html": null,
-          "equal_contrib": []
-        },
-        {
-          "bibkey": "insertordivert2026",
-          "number": 9,
-          "title": "Insert or Divert: A Trigger-free Removability Criterion for LLM Backdoors",
-          "authors": [
-            "Thuy Dung Nguyen",
-            "Ben Wooding",
-            "Taylor T. Johnson",
-            "Kevin Leach"
-          ],
-          "venue": "under submission",
-          "year": 2026,
-          "doi": null,
-          "url": null,
-          "arxiv": null,
-          "status": "preprint",
-          "mentee_coauthored": false,
-          "addendum_html": null,
-          "equal_contrib": []
-        },
-        {
-          "bibkey": "kanverif2026",
-          "number": 8,
-          "title": "Formal Verification of Kolmogorov-Arnold Networks",
-          "authors": [
-            "Ben Wooding",
             "Taylor T. Johnson"
           ],
           "venue": "under submission",
