@@ -3,10 +3,10 @@
   "profile_name": "Ben Wooding",
   "affiliation": "Postdoc @ Vanderbilt University",
   "profile_url": "https://scholar.google.com/citations?user=YhOmz1kAAAAJ&hl=en",
-  "fetched_at": "2026-12-10T20:25:26Z",
+  "fetched_at": "2026-12-19T20:25:10Z",
   "stats": {
-    "citations_all": 299,
-    "citations_recent": 289,
+    "citations_all": 300,
+    "citations_recent": 290,
     "h_index_all": 10,
     "h_index_recent": 10,
     "i10_index_all": 11,
@@ -235,7 +235,7 @@
       "authors": "J Gardner*, B Wooding*, A Nejati, A Lavaei",
       "venue": "Proceedings of the 28th ACM International Conference on Hybrid Systems …, 2025",
       "year": 2025,
-      "citations": 6,
+      "citations": 7,
       "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:Tyk-4Ss8FVUC",
       "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=10201056382575059742"
     },
