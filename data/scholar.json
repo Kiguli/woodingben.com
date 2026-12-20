@@ -3,10 +3,10 @@
   "profile_name": "Ben Wooding",
   "affiliation": "Postdoc @ Vanderbilt University",
   "profile_url": "https://scholar.google.com/citations?user=YhOmz1kAAAAJ&hl=en",
-  "fetched_at": "2026-12-19T20:25:10Z",
+  "fetched_at": "2026-12-20T20:24:47Z",
   "stats": {
-    "citations_all": 300,
-    "citations_recent": 290,
+    "citations_all": 299,
+    "citations_recent": 289,
     "h_index_all": 10,
     "h_index_recent": 10,
     "i10_index_all": 11,
@@ -14,6 +14,15 @@
   },
   "publication_count": 40,
   "publications": [
+    {
+      "title": "The 7th International Verification of Neural Networks Competition (VNN-COMP 2026): Summary and Results",
+      "authors": "T Ladner, K Kaulen, S Bak, J Girard-Satabin, TT Johnson, E Manino, ...",
+      "venue": "arXiv preprint arXiv:2611.24114, 2026",
+      "year": 2026,
+      "citations": 0,
+      "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:r0BpntZqJG4C",
+      "cluster_link": null
+    },
     {
       "title": "Roger? Probabilistic Certificates for Safety-Critical ATC Speech Recognition",
       "authors": "B Wooding, TT Johnson",
@@ -123,15 +132,6 @@
       "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=11487820977368107402"
     },
     {
-      "title": "The 7th International Verification of Neural Networks Competition (VNN-COMP 2026): Summary and Results",
-      "authors": "T Ladner, K Kaulen, S Bak, J Girard-Satabin, TT Johnson, E Manino, ...",
-      "venue": "arXiv preprint arXiv:2611.24114, 2026",
-      "year": 2026,
-      "citations": 0,
-      "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:r0BpntZqJG4C",
-      "cluster_link": null
-    },
-    {
       "title": "BehaVerify: A Formal Verification Tool for Behavior Trees",
       "authors": "SS Serbinowska, B Wooding, DM Lopez, L Nam, AM Tumlin, NK Potteiger, ...",
       "venue": "Proceedings Eighth International Workshop on Formal Methods for Autonomous …, 2026",
@@ -235,7 +235,7 @@
       "authors": "J Gardner*, B Wooding*, A Nejati, A Lavaei",
       "venue": "Proceedings of the 28th ACM International Conference on Hybrid Systems …, 2025",
       "year": 2025,
-      "citations": 7,
+      "citations": 6,
       "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:Tyk-4Ss8FVUC",
       "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=10201056382575059742"
     },
