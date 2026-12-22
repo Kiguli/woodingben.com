@@ -3,6 +3,7 @@
   "chronological_order": [
     "kanverif2026",
     "insertordivert2026",
+    "f2fsnn2027",
     "safetakeover2026",
     "semiexplicitdae2026",
     "daecbf2026",
@@ -59,7 +60,7 @@
       "entries": [
         {
           "bibkey": "kanverif2026",
-          "number": 20,
+          "number": 21,
           "title": "Formal Verification of Kolmogorov-Arnold Networks",
           "authors": [
             "Ben Wooding",
@@ -77,7 +78,7 @@
         },
         {
           "bibkey": "insertordivert2026",
-          "number": 19,
+          "number": 20,
           "title": "Insert or Divert: A Trigger-free Removability Criterion for LLM Backdoors",
           "authors": [
             "Thuy Dung Nguyen",
@@ -89,6 +90,29 @@
           "year": 2027,
           "doi": null,
           "url": "https://openreview.net/forum?id=tvr3KccJz9",
+          "arxiv": null,
+          "status": "published",
+          "mentee_coauthored": false,
+          "addendum_html": "<strong><em>(to appear)</em></strong>",
+          "equal_contrib": []
+        },
+        {
+          "bibkey": "f2fsnn2027",
+          "number": 19,
+          "title": "Robustness Verification of First-to-Fire Spiking Neural Networks",
+          "authors": [
+            "Aarij Atiq",
+            "Hongchao Zhang",
+            "Ben Wooding",
+            "Samuel Sasaki",
+            "Ahmad F. Taha",
+            "Meiyi Ma",
+            "Taylor T. Johnson"
+          ],
+          "venue": "International Conference on Tools and Algorithms for the Construction and Analysis of Systems (TACAS)",
+          "year": 2027,
+          "doi": null,
+          "url": null,
           "arxiv": null,
           "status": "published",
           "mentee_coauthored": false,
