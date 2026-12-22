@@ -102,12 +102,12 @@
           "title": "Robustness Verification of First-to-Fire Spiking Neural Networks",
           "authors": [
             "Aarij Atiq",
-            "Hongchao Zhang",
-            "Ben Wooding",
             "Samuel Sasaki",
-            "Ahmad F. Taha",
+            "Ben Wooding",
             "Meiyi Ma",
-            "Taylor T. Johnson"
+            "Ahmad F. Taha",
+            "Taylor T. Johnson",
+            "Hongchao Zhang"
           ],
           "venue": "International Conference on Tools and Algorithms for the Construction and Analysis of Systems (TACAS)",
           "year": 2027,
