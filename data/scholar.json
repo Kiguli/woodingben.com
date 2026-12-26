@@ -5,8 +5,8 @@
   "profile_url": "https://scholar.google.com/citations?user=YhOmz1kAAAAJ&hl=en",
   "fetched_at": "2026-12-22T04:41:03Z",
   "stats": {
-    "citations_all": 301,
-    "citations_recent": 291,
+    "citations_all": 302,
+    "citations_recent": 292,
     "h_index_all": 10,
     "h_index_recent": 10,
     "i10_index_all": 11,
@@ -64,7 +64,7 @@
       "authors": "AM Tumlin, B Wooding, Z Shao, DM Lopez, T Derr, TT Johnson",
       "venue": "International Symposium on AI Verification, 271-298, 2026",
       "year": 2026,
-      "citations": 3,
+      "citations": 4,
       "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:QIV2ME_5wuYC",
       "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=2039509861699717139,632856019504143076"
     },
