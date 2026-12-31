@@ -14,6 +14,11 @@ on:
       - data/publications.json
       - data/collaborators.json
       - scripts/collaborators.py
+      # Photos are found by name, and a hand edit inside the generated
+      # block should be put back. The bot's own commit cannot retrigger
+      # this: pushes made with GITHUB_TOKEN start no workflows.
+      - public/collaborators/photos/**
+      - public/collaborators/index.html
   workflow_dispatch: {}
 
 permissions:

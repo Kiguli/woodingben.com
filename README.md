@@ -19,8 +19,9 @@ Preprints Scholar has not indexed appear on `/publications/` under
 The paper counts on `/collaborators/` come from `data/publications.json`
 (competition reports, poster abstracts and work in preparation not counted).
 `.github/workflows/collaborators.yml` re-renders the page with
-`scripts/collaborators.py` whenever that file changes on `main`, and commits
-the result. Featured people, links and tie order are kept by hand in
+`scripts/collaborators.py` and commits the result whenever that file,
+`data/collaborators.json` or a collaborator photo changes on `main`.
+Featured people, links and tie order are kept by hand in
 `data/collaborators.json`; a photo named after the person
 (`public/collaborators/photos/<name-slug>.jpg`) is picked up automatically.
 To see the result before pushing, run `python3 scripts/collaborators.py`.

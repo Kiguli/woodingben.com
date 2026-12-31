@@ -32,6 +32,7 @@ in "people" gets a card without a link, and the script says so.
 
 import html
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -49,9 +50,20 @@ START = "<!-- COLLABORATORS:START -->"
 END = "<!-- COLLABORATORS:END -->"
 
 
+# Letters NFKD does not split into a base letter plus an accent.
+TRANSLIT = str.maketrans({"ø": "o", "Ø": "O", "ł": "l", "Ł": "L", "ß": "ss",
+                          "æ": "ae", "Æ": "AE", "œ": "oe", "Œ": "OE",
+                          "đ": "d", "Đ": "D", "þ": "th", "Þ": "Th"})
+
+
+def norm(name):
+    """One spelling per person: NFC form, single spaces, no edge spaces."""
+    return " ".join(unicodedata.normalize("NFC", name).split())
+
+
 def counted(entry):
-    return not (entry.get("venue") or "").strip().lower().startswith(
-        "in preparation")
+    # Same test as scholar_scrape.py uses for the homepage and /publications/.
+    return "in preparation" not in (entry.get("venue") or "").lower()
 
 
 def count_papers(pubs):
@@ -61,14 +73,15 @@ def count_papers(pubs):
             continue
         for entry in section["entries"]:
             if counted(entry):
-                for name in set(entry["authors"]) - {SELF}:
+                for name in {norm(a) for a in entry["authors"]} - {SELF}:
                     counts[name] += 1
     return counts
 
 
 def slug(name):
-    plain = unicodedata.normalize("NFKD", name).encode("ascii", "ignore")
-    return re.sub(r"[^a-z0-9]+", "-", plain.decode().lower()).strip("-")
+    plain = unicodedata.normalize("NFKD", name.translate(TRANSLIT))
+    plain = plain.encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-")
 
 
 def sort_key(name, sort_names):
@@ -103,9 +116,9 @@ def papers(n):
 
 
 def render(counts, meta):
-    featured = meta.get("featured", [])
-    people = meta.get("people", [])
-    sort_names = meta.get("sort_names", {})
+    featured = [dict(f, name=norm(f["name"])) for f in meta.get("featured", [])]
+    people = [dict(p, name=norm(p["name"])) for p in meta.get("people", [])]
+    sort_names = {norm(k): v for k, v in meta.get("sort_names", {}).items()}
     featured_names = {f["name"] for f in featured}
     rank = {p["name"]: i for i, p in enumerate(people)}
     urls = {p["name"]: p.get("url") for p in people}
@@ -114,8 +127,8 @@ def render(counts, meta):
     grid.sort(key=lambda n: (-counts[n], rank.get(n, len(rank)),
                              sort_key(n, sort_names)))
     named = {n for n, c in counts.items() if c == 1 and n not in featured_names}
-    named |= {n for n in meta.get("also_named", [])
-              if n not in featured_names and n not in grid}
+    named |= {norm(n) for n in meta.get("also_named", [])
+              if norm(n) not in featured_names and norm(n) not in grid}
     named = sorted(named, key=lambda n: sort_key(n, sort_names))
 
     out = [START, '      <section class="section">',
@@ -172,14 +185,23 @@ def shown_counts(block):
     return shown
 
 
+def warn(message):
+    # On GitHub Actions, raise an annotation so the run page shows it.
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        print(f"::warning title=Collaborators page::{message}")
+    else:
+        print(f"WARNING: {message}")
+
+
 def main():
     check = "--check" in sys.argv[1:]
     pubs = json.loads(PUBS.read_text(encoding="utf-8"))
     meta = json.loads(META.read_text(encoding="utf-8"))
     text = PAGE.read_text(encoding="utf-8")
-    if text.count(START) != 1 or text.count(END) != 1:
+    if (text.count(START) != 1 or text.count(END) != 1
+            or text.index(START) > text.index(END)):
         print(f"NOT APPLIED: {PAGE.relative_to(ROOT)} needs exactly one "
-              f"{START} and one {END} marker")
+              f"{START} marker followed by one {END} marker")
         sys.exit(2)
     i = text.index(START)
     j = text.index(END) + len(END)
@@ -188,7 +210,7 @@ def main():
     counts = count_papers(pubs)
     block, grid, named, warnings = render(counts, meta)
     for w in warnings:
-        print(f"WARNING: {w}")
+        warn(w)
     if block == old_block:
         print("Collaborators page already up to date.")
         return
