@@ -755,6 +755,7 @@
           "authors": [
             "Samuel Sasaki",
             "Ben Wooding",
+            "Taylor T. Johnson",
             "Matthias Althoff",
             "Luis Benet",
             "Samuel Coogan",
@@ -763,8 +764,7 @@
             "Lukas Koller",
             "Tobias Ladner",
             "Christian Schilling",
-            "Taylor T. Johnson",
-            "Hongchao Zhang",
+            "Huan Zhang",
             "Xiangru Zhong"
           ],
           "venue": "13th International Workshop on Applied Verification of Continuous and Hybrid Systems (ARCH)",
