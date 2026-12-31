@@ -1,0 +1,46 @@
+{
+  "_note": "Hand-kept details for /collaborators/. The paper counts are NOT kept here: scripts/collaborators.py recounts them from data/publications.json (competition reports, poster abstracts and work in preparation not counted) and re-renders the page. 'featured' are the three named relationships, in display order. 'people' gives a link for anyone who has (or may again have) a card in the 2+ grid; its order breaks ties between equal counts. A photo is used when public/collaborators/photos/<name-slug>.jpg exists, else an initials tile. 'also_named' keeps people in the Other co-authors list who share only uncounted papers. 'sort_names' overrides the surname used to sort that list.",
+  "featured": [
+    {
+      "heading": "Current Postdoc Supervisor",
+      "name": "Taylor T. Johnson",
+      "url": "https://www.taylortjohnson.com/",
+      "affiliation_html": "Institute for Convergent Software Integrated Systems, Vanderbilt University, USA"
+    },
+    {
+      "heading": "Doctoral Prize Fellowship Mentor",
+      "name": "Abolfazl Lavaei",
+      "url": "https://lavaei-cps.de/",
+      "affiliation_html": "School of Computing,<br>Newcastle University, UK"
+    },
+    {
+      "heading": "PhD Advisor",
+      "name": "Sadegh Soudjani",
+      "url": "https://hycodev.com/ssoudjani",
+      "affiliation_html": "School of Computer Science,<br>University of Birmingham, UK"
+    }
+  ],
+  "people": [
+    {"name": "Hongchao Zhang", "url": "https://hongchaozhang-hz.github.io/"},
+    {"name": "Samuel Sasaki", "url": "https://sammsaski.github.io/"},
+    {"name": "Meiyi Ma", "url": "https://meiyima.github.io/"},
+    {"name": "Vahid Vahidinasab", "url": "https://vahidinasab.github.io/"},
+    {"name": "Anne M. Tumlin", "url": "https://atumlin.github.io/"},
+    {"name": "Ahmad F. Taha", "url": "https://ahmadstatespace.github.io/"},
+    {"name": "Mohamad H. Kazma", "url": "https://mhkazma.github.io/"},
+    {"name": "Milad Kazemi", "url": "https://ddv-lab.org/people/mkazemi"},
+    {"name": "Diego Manzanas Lopez", "url": "https://mldiego.github.io/"},
+    {"name": "Amy Nejati", "url": "https://amy-nejati.com/"},
+    {"name": "Jamie Fong", "url": "https://www.linkedin.com/in/jfong8/"},
+    {"name": "Kevin Leach", "url": "https://kjl.name/"},
+    {"name": "Luke Nam", "url": "https://www.linkedin.com/in/lsn12/"},
+    {"name": "Thuy Dung Nguyen", "url": "https://judydnguyen.github.io/"}
+  ],
+  "also_named": [
+    "Hanchen D. Wang"
+  ],
+  "sort_names": {
+    "Diego Manzanas Lopez": "Manzanas Lopez",
+    "Julien Alexandre dit Sandretto": "Alexandre dit Sandretto"
+  }
+}

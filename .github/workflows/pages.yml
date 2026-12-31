@@ -11,8 +11,9 @@ on:
   # while every scheduled run reported green. Deploying on `completed`
   # rather than `success` is deliberate: a no-op redeploy is cheap, and it
   # means a missed deploy self-heals on the next scheduled run.
+  # The collaborators recount commits the same way, so it is listed too.
   workflow_run:
-    workflows: ["Update Google Scholar data"]
+    workflows: ["Update Google Scholar data", "Update collaborators page"]
     types: [completed]
   workflow_dispatch:
 
