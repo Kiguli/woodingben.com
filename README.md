@@ -16,6 +16,15 @@ Preprints Scholar has not indexed appear on `/publications/` under
 `data/publications.json` or `data/scholar.json`, run
 `python scripts/scholar_scrape.py --from-json` to re-render the homepage list.
 
+The paper counts on `/collaborators/` come from `data/publications.json`
+(competition reports, poster abstracts and work in preparation not counted).
+`.github/workflows/collaborators.yml` re-renders the page with
+`scripts/collaborators.py` whenever that file changes on `main`, and commits
+the result. Featured people, links and tie order are kept by hand in
+`data/collaborators.json`; a photo named after the person
+(`public/collaborators/photos/<name-slug>.jpg`) is picked up automatically.
+To see the result before pushing, run `python3 scripts/collaborators.py`.
+
 Scholar blocks GitHub's runners on most runs, so a daily scheduled Claude task
 also checks the profile from Ben's own Chrome (one page load a day, via the
 Claude in Chrome extension) and applies it with `scripts/scholar_snapshot.py`,

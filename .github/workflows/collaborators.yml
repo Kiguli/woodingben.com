@@ -1,0 +1,58 @@
+name: Update collaborators page
+
+# /collaborators/ shows how many papers Ben shares with each co-author.
+# scripts/collaborators.py recounts them from data/publications.json, so
+# any change to the publication list (or to the hand-kept details in
+# data/collaborators.json) reaches that page without anyone remembering to
+# re-render it. The commit below is pushed with GITHUB_TOKEN, which does
+# not fire push-triggered workflows, so pages.yml also deploys when this
+# workflow completes.
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/publications.json
+      - data/collaborators.json
+      - scripts/collaborators.py
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collaborators-update
+  cancel-in-progress: false
+
+jobs:
+  recount:
+    if: github.repository == 'Kiguli/woodingben.com'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Recount, commit and push if changed
+        # Standard library only, so the runner's python3 is enough. If
+        # another commit lands first, start again from the new main rather
+        # than rebasing a generated file.
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            python3 scripts/collaborators.py
+            git add public/collaborators/index.html
+            if git diff --quiet --cached; then
+              echo "Collaborators page already matches the publication list."
+              exit 0
+            fi
+            git commit --quiet -m "chore: recount collaborators page from the publication list"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "main moved while recounting; trying again from the new main."
+            sleep 5
+          done
+          echo "::error::Could not push the recounted collaborators page after 3 attempts."
+          exit 1
