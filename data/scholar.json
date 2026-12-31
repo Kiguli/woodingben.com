@@ -3,10 +3,10 @@
   "profile_name": "Ben Wooding",
   "affiliation": "Postdoc @ Vanderbilt University",
   "profile_url": "https://scholar.google.com/citations?user=YhOmz1kAAAAJ&hl=en",
-  "fetched_at": "2026-12-22T04:41:03Z",
+  "fetched_at": "2026-12-31T06:12:18Z",
   "stats": {
-    "citations_all": 303,
-    "citations_recent": 293,
+    "citations_all": 306,
+    "citations_recent": 296,
     "h_index_all": 10,
     "h_index_recent": 10,
     "i10_index_all": 11,
@@ -14,6 +14,15 @@
   },
   "publication_count": 40,
   "publications": [
+    {
+      "title": "Learning Reach-Set Geometry for Tighter Probabilistic Neural Network Verification",
+      "authors": "S Sasaki, B Wooding, TT Johnson",
+      "venue": "The Fortieth Annual Conference on Neural Information Processing Systems, 2026",
+      "year": 2026,
+      "citations": 2,
+      "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:k_IJM867U9cC",
+      "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=11487820977368107402"
+    },
     {
       "title": "The 7th International Verification of Neural Networks Competition (VNN-COMP 2026): Summary and Results",
       "authors": "T Ladner, K Kaulen, S Bak, J Girard-Satabin, TT Johnson, E Manino, ...",
@@ -57,7 +66,7 @@
       "year": 2026,
       "citations": 3,
       "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:hC7cP41nSMkC",
-      "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17583973038430151841"
+      "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=16903877713385849635"
     },
     {
       "title": "Reachability-Based Formal Verification of Graph Neural Networks with Node and Edge Features",
@@ -100,7 +109,7 @@
       "authors": "L Geretti, JAD Sandretto, M Althoff, L Benet, P Collins, M Forets, S Mitsch, ...",
       "venue": "Proceedings of the 13th International Workshop on Applied Verification for …, 2026",
       "year": 2026,
-      "citations": 4,
+      "citations": 5,
       "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:dhFuZR0502QC",
       "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=2028491559157594490"
     },
@@ -121,15 +130,6 @@
       "citations": 0,
       "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:JV2RwH3_ST0C",
       "cluster_link": null
-    },
-    {
-      "title": "Learning Reach-Set Geometry for Tighter Probabilistic Neural Network Verification",
-      "authors": "S Sasaki, B Wooding, TT Johnson",
-      "venue": "The Fortieth Annual Conference on Neural Information Processing Systems, 2026",
-      "year": 2026,
-      "citations": 2,
-      "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:k_IJM867U9cC",
-      "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=11487820977368107402"
     },
     {
       "title": "BehaVerify: A Formal Verification Tool for Behavior Trees",
@@ -289,7 +289,7 @@
       "authors": "M Kazemi*, R Majumdar, M Salamati*, S Soudjani, B Wooding*",
       "venue": "Nonlinear Analysis: Hybrid Systems 52, 2024",
       "year": 2024,
-      "citations": 65,
+      "citations": 66,
       "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:qjMakFHDy7sC",
       "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=3616013809379938042,4741884557224910029"
     },
@@ -352,7 +352,7 @@
       "authors": "B Wooding, V Vahidinasab, S Soudjani",
       "venue": "2020 International Conference on Smart Energy Systems and Technologies (SEST …, 2020",
       "year": 2020,
-      "citations": 17,
+      "citations": 18,
       "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:roLk4NBRz8UC",
       "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=14830596265241935351"
     },
