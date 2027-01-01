@@ -3,10 +3,10 @@
   "profile_name": "Ben Wooding",
   "affiliation": "Postdoc @ Vanderbilt University",
   "profile_url": "https://scholar.google.com/citations?user=YhOmz1kAAAAJ&hl=en",
-  "fetched_at": "2026-12-31T06:12:18Z",
+  "fetched_at": "2027-01-01T16:26:43Z",
   "stats": {
-    "citations_all": 306,
-    "citations_recent": 296,
+    "citations_all": 311,
+    "citations_recent": 301,
     "h_index_all": 10,
     "h_index_recent": 10,
     "i10_index_all": 11,
@@ -28,9 +28,9 @@
       "authors": "T Ladner, K Kaulen, S Bak, J Girard-Satabin, TT Johnson, E Manino, ...",
       "venue": "arXiv preprint arXiv:2611.24114, 2026",
       "year": 2026,
-      "citations": 0,
+      "citations": 2,
       "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:r0BpntZqJG4C",
-      "cluster_link": null
+      "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=7915510925739260928,7109146698598593587"
     },
     {
       "title": "Roger? Probabilistic Certificates for Safety-Critical ATC Speech Recognition",
@@ -64,16 +64,16 @@
       "authors": "AM Tumlin*, S Sasaki*, B Wooding, DM Lopez, MU Zubair, N Hashemi, ...",
       "venue": "24th International Symposium on Automated Technology for Verification and …, 2026",
       "year": 2026,
-      "citations": 3,
+      "citations": 4,
       "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:hC7cP41nSMkC",
-      "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=16903877713385849635"
+      "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17583973038430151841"
     },
     {
       "title": "Reachability-Based Formal Verification of Graph Neural Networks with Node and Edge Features",
       "authors": "AM Tumlin, B Wooding, Z Shao, DM Lopez, T Derr, TT Johnson",
       "venue": "International Symposium on AI Verification, 271-298, 2026",
       "year": 2026,
-      "citations": 4,
+      "citations": 5,
       "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:QIV2ME_5wuYC",
       "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=2039509861699717139,632856019504143076"
     },
@@ -82,7 +82,7 @@
       "authors": "S Sasaki, B Wooding, HD Wang, AM Tumlin, M Ma, TT Johnson",
       "venue": "International Symposium on AI Verification, 394-400, 2026",
       "year": 2026,
-      "citations": 5,
+      "citations": 6,
       "citation_link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YhOmz1kAAAAJ&pagesize=100&citation_for_view=YhOmz1kAAAAJ:4DMP91E08xMC",
       "cluster_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=9865162507003165537,15047897776223211507,10389833611846899187"
     },
